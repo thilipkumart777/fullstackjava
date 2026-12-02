@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submission Review System | Login & Register</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container auth-container">
+        <h1>Submission Review Management System</h1>
+        <p class="subtitle">FSD-11 Role-Based Submission & Review Portal</p>
+
+        <div class="tabs">
+            <button id="loginTab" class="tab active" onclick="showTab('login')">Login</button>
+            <button id="registerTab" class="tab" onclick="showTab('register')">Register</button>
+        </div>
+
+        <div id="alertBox" class="alert hidden"></div>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="card">
+            <h2>Sign In</h2>
+            <label>Email</label>
+            <input type="email" id="loginEmail" required placeholder="you@example.com">
+
+            <label>Password</label>
+            <input type="password" id="loginPassword" required placeholder="Enter password">
+
+            <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="registerForm" class="card hidden">
+            <h2>Create Account</h2>
+            <label>Full Name</label>
+            <input type="text" id="regName" required placeholder="Your full name">
+
+            <label>Email</label>
+            <input type="email" id="regEmail" required placeholder="you@example.com">
+
+            <label>Password (min 6 chars)</label>
+            <input type="password" id="regPassword" required minlength="6" placeholder="Create password">
+
+            <label>Role</label>
+            <select id="regRole" required>
+                <option value="CONTRIBUTOR">CONTRIBUTOR (Submit & Resubmit Entries)</option>
+                <option value="REVIEWER">REVIEWER (Approve or Reject Entries)</option>
+            </select>
+
+            <button type="submit" class="btn btn-primary">Register</button>
+        </form>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
